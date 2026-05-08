@@ -4,33 +4,33 @@ import { useState } from "react";
 import { useT } from "./LocaleProvider";
 import { Icon } from "./Icons";
 import {
-  CURRENT_STEPS,
-  REDESIGNED_STEPS,
+  SCATTERED_STEPS,
+  FOCUSED_STEPS,
   type StepType,
   type VisualStep,
-} from "@/lib/workflow-visual";
+} from "@/lib/funnel-visual";
 
 type View = "current" | "redesigned";
 
 const STEP_COLOR: Record<StepType, { bg: string; ring: string; text: string; chip: string; chipText: string }> = {
   automated: {
-    bg: "bg-bol-blue",
-    ring: "ring-bol-blue/20",
+    bg: "bg-rs-black",
+    ring: "ring-rs-black/20",
     text: "text-white",
-    chip: "bg-bol-blue-tint",
-    chipText: "text-bol-blue",
+    chip: "bg-rs-yellow-tint",
+    chipText: "text-rs-black",
   },
   human: {
-    bg: "bg-bol-yellow",
-    ring: "ring-bol-yellow/30",
-    text: "text-bol-blue",
-    chip: "bg-bol-yellow-tint",
-    chipText: "text-bol-blue",
+    bg: "bg-rs-yellow",
+    ring: "ring-rs-yellow/30",
+    text: "text-rs-black",
+    chip: "bg-rs-yellow-tint",
+    chipText: "text-rs-black",
   },
   decision: {
     bg: "bg-foreground",
     ring: "ring-foreground/20",
-    text: "text-bol-yellow",
+    text: "text-rs-yellow",
     chip: "bg-muted",
     chipText: "text-foreground",
   },
@@ -43,7 +43,7 @@ const STEP_COLOR: Record<StepType, { bg: string; ring: string; text: string; chi
   },
 };
 
-export function WorkflowCaseStudy() {
+export function UseCaseFunnel() {
   const { t } = useT();
   const [view, setView] = useState<View>("current");
 
@@ -54,7 +54,7 @@ export function WorkflowCaseStudy() {
 
   return (
     <section
-      id="workflow"
+      id="case"
       className="relative border-b border-border py-16 md:py-20 bg-background"
     >
       <div className="mx-auto max-w-7xl px-6">
@@ -73,8 +73,8 @@ export function WorkflowCaseStudy() {
                 onClick={() => setView(tb.id)}
                 className={`group flex items-center gap-3 rounded-full px-4 py-2.5 transition-colors border ${
                   active
-                    ? "bg-bol-blue text-white border-bol-blue shadow-md"
-                    : "bg-background text-foreground border-border hover:border-bol-blue/50"
+                    ? "bg-rs-black text-white border-rs-black shadow-md"
+                    : "bg-background text-foreground border-border hover:border-rs-black/50"
                 }`}
               >
                 <span className="text-sm font-semibold">{tb.label}</span>
@@ -110,8 +110,8 @@ function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: stri
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bol-blue bg-bol-blue-tint px-3 py-1 rounded-full">
-      <span className="w-1 h-1 rounded-full bg-bol-blue" />
+    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rs-black bg-rs-yellow-tint px-3 py-1 rounded-full">
+      <span className="w-1 h-1 rounded-full bg-rs-black" />
       {children}
     </span>
   );
@@ -135,7 +135,7 @@ function Legend({ painLabel }: { painLabel?: string }) {
       ))}
       {painLabel && (
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-bol-coral" />
+          <span className="w-3 h-3 rounded-full bg-rs-coral" />
           <span>{painLabel}</span>
         </div>
       )}
@@ -148,7 +148,7 @@ function Legend({ painLabel }: { painLabel?: string }) {
 function ViewCurrent() {
   return (
     <div>
-      <FlowDiagram steps={CURRENT_STEPS} variant="current" />
+      <FlowDiagram steps={SCATTERED_STEPS} variant="current" />
     </div>
   );
 }
@@ -160,7 +160,7 @@ function ViewRedesigned() {
   return (
     <div>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
-        <FlowDiagram steps={REDESIGNED_STEPS} variant="redesigned" />
+        <FlowDiagram steps={FOCUSED_STEPS} variant="redesigned" />
 
         <aside className="space-y-4">
           <RoundCard tone="blue" icon={<Icon.Bolt className="w-4 h-4" />} title={t.workflowKeyShifts}>
@@ -168,7 +168,7 @@ function ViewRedesigned() {
               {t.shifts.map((s, i) => (
                 <li key={i} className="flex items-center gap-2 leading-tight">
                   <span className="flex-1 truncate text-muted-foreground line-through">{s.from}</span>
-                  <Icon.Arrow className="w-3 h-3 flex-none text-bol-blue" />
+                  <Icon.Arrow className="w-3 h-3 flex-none text-rs-black" />
                   <span className="flex-1 font-semibold text-foreground">{s.to}</span>
                 </li>
               ))}
@@ -193,7 +193,7 @@ function CompactOutcomes() {
       <h3 className="text-xl font-bold">{t.workflowOutcomesTitle}</h3>
       <div className="mt-5 grid md:grid-cols-3 gap-3">
         {t.realMetrics.map((m) => (
-          <article key={m.name} className="rounded-2xl bg-bol-mint/10 border border-bol-mint/25 p-4">
+          <article key={m.name} className="rounded-2xl bg-rs-mint/10 border border-rs-mint/25 p-4">
             <p className="text-sm font-bold">{m.name}</p>
             <p className="mt-1 text-sm text-foreground/80">{m.target}</p>
           </article>
@@ -224,15 +224,15 @@ function FlowDiagram({
     <div
       className={`rounded-3xl border p-5 md:p-7 min-w-0 max-w-full overflow-hidden ${
         variant === "current"
-          ? "bg-bol-coral/5 border-bol-coral/20"
-          : "bg-bol-blue-tint border-bol-blue/20"
+          ? "bg-rs-coral/5 border-rs-coral/20"
+          : "bg-rs-yellow-tint border-rs-black/20"
       }`}
     >
       <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
         <div className="flex items-center gap-2.5">
           <span
             className={`w-8 h-8 rounded-full flex items-center justify-center ${
-              variant === "current" ? "bg-bol-coral text-white" : "bg-bol-blue text-bol-yellow"
+              variant === "current" ? "bg-rs-coral text-white" : "bg-rs-black text-rs-yellow"
             }`}
           >
             {variant === "current" ? <Icon.Eye className="w-4 h-4" /> : <Icon.Sparkles className="w-4 h-4" />}
@@ -267,8 +267,8 @@ function FlowDiagram({
       {activeStep && (
         <div key={activeStep.id} className="mt-4">
           <div className="ml-4 h-4 w-px bg-border" aria-hidden />
-          <div className="rounded-2xl bg-background border border-bol-blue/20 p-4 md:p-5 shadow-sm">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-bol-blue">
+          <div className="rounded-2xl bg-background border border-rs-black/20 p-4 md:p-5 shadow-sm">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-rs-black">
               {t.workflowSelectedStep}
             </p>
           <div className="flex items-start gap-3">
@@ -282,7 +282,7 @@ function FlowDiagram({
                 <h4 className="font-bold">{tx(activeStep.labelKey)}</h4>
                 <TypeChip type={activeStep.type} highlight={activeStep.highlight} />
                 {activeStep.painKey && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-bol-coral bg-bol-coral/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rs-coral bg-rs-coral/10 px-2 py-0.5 rounded-full">
                     {t.workflowLegendPain}
                   </span>
                 )}
@@ -293,7 +293,7 @@ function FlowDiagram({
                 </p>
               )}
               {activeStep.painKey && (
-                <p className="mt-1.5 text-sm text-bol-coral leading-relaxed">
+                <p className="mt-1.5 text-sm text-rs-coral leading-relaxed">
                   {tx(activeStep.painKey)}
                 </p>
               )}
@@ -334,21 +334,21 @@ function FlowNode({
         {hasPain && (
           <span
             aria-hidden
-            className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-bol-coral z-10"
+            className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rs-coral z-10"
           />
         )}
         <span
           className={`relative w-11 h-11 rounded-full flex items-center justify-center ring-2 ${c.ring} ${c.bg} ${c.text} transition-all ${
-            active ? "ring-bol-blue ring-offset-2 ring-offset-background" : ""
+            active ? "ring-rs-black ring-offset-2 ring-offset-background" : ""
           }`}
         >
           <Icn className="w-5 h-5" />
         </span>
         <span
           className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-[18px] h-[18px] rounded-full bg-background border ${
-            active ? "border-bol-blue" : "border-border"
+            active ? "border-rs-black" : "border-border"
           } flex items-center justify-center text-[9px] font-extrabold ${
-            active ? "text-bol-blue" : "text-muted-foreground"
+            active ? "text-rs-black" : "text-muted-foreground"
           }`}
         >
           {index}
@@ -399,9 +399,9 @@ function RoundCard({
   children: React.ReactNode;
 }) {
   const tones = {
-    blue: { bg: "bg-bol-blue-tint", border: "border-bol-blue/20", chip: "bg-bol-blue text-white" },
-    yellow: { bg: "bg-bol-yellow-tint", border: "border-bol-yellow/40", chip: "bg-bol-blue text-bol-yellow" },
-    coral: { bg: "bg-bol-coral/5", border: "border-bol-coral/30", chip: "bg-bol-coral text-white" },
+    blue: { bg: "bg-rs-yellow-tint", border: "border-rs-black/20", chip: "bg-rs-black text-white" },
+    yellow: { bg: "bg-rs-yellow-tint", border: "border-rs-yellow/40", chip: "bg-rs-black text-rs-yellow" },
+    coral: { bg: "bg-rs-coral/5", border: "border-rs-coral/30", chip: "bg-rs-coral text-white" },
   };
   const t = tones[tone];
   return (

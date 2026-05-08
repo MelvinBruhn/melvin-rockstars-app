@@ -18,90 +18,106 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(135deg, #fff7d6 0%, #ffffff 48%, #ebebff 100%)",
-          color: "#0a0a14",
+          background: "#0a0a0a",
+          color: "#ffffff",
           fontFamily: "Arial, Helvetica, sans-serif",
           position: "relative",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            right: 80,
-            top: 80,
-            width: 260,
-            height: 260,
-            border: "6px dashed rgba(0,0,164,0.15)",
-            borderRadius: 999,
-          }}
-        />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="320"
+          height="320"
+          viewBox="0 0 100 100"
+          style={{ position: "absolute", right: 60, top: 60, opacity: 0.18 }}
+        >
+          <path
+            d="M50 6l11.2 30 31.8 1.4-25 19.6L77.4 88 50 70 22.6 88 31 57l-25-19.6 31.8-1.4z"
+            fill="#ffe000"
+          />
+        </svg>
+
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div
             style={{
               width: 72,
               height: 72,
-              borderRadius: 999,
-              background: "#0000a4",
-              color: "white",
+              borderRadius: 18,
+              background: "#ffe000",
+              color: "#0a0a0a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 34,
+              fontSize: 38,
               fontWeight: 900,
               position: "relative",
+              letterSpacing: -2,
             }}
           >
             M
-            <div
-              style={{
-                position: "absolute",
-                width: 16,
-                height: 16,
-                right: 8,
-                bottom: 10,
-                background: "#ffc500",
-                borderRadius: 999,
-              }}
-            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 100 100"
+              style={{ position: "absolute", right: 6, bottom: 6 }}
+            >
+              <path
+                d="M50 6l11.2 30 31.8 1.4-25 19.6L77.4 88 50 70 22.6 88 31 57l-25-19.6 31.8-1.4z"
+                fill="#0a0a0a"
+              />
+            </svg>
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#0000a4" }}>
-            Melvin Bruhn voor bol.
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 800, color: "#ffe000" }}>
+            Melvin Bruhn voor Team Rockstars IT.
           </div>
         </div>
 
-        <div style={{ maxWidth: 860, display: "flex", flexDirection: "column" }}>
+        <div style={{ maxWidth: 920, display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              width: 450,
               padding: "10px 18px",
-              background: "#ebebff",
+              background: "#ffe000",
               borderRadius: 999,
-              color: "#0000a4",
+              color: "#0a0a0a",
               fontSize: 22,
               fontWeight: 900,
               letterSpacing: 1,
               textTransform: "uppercase",
               marginBottom: 28,
+              alignSelf: "flex-start",
             }}
           >
-            Product Manager AI Efficiency
+            AI Consultant
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 0.98, fontWeight: 900, letterSpacing: -3 }}>
-            <div>Workflow first.</div>
-            <div>Outcomes second.</div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 76,
+              lineHeight: 0.98,
+              fontWeight: 900,
+              letterSpacing: -3,
+            }}
+          >
+            <div style={{ display: "flex" }}>Van losse pilots</div>
+            <div style={{ display: "flex", gap: 14 }}>
+              <span>naar</span>
+              <span style={{ color: "#ffe000" }}>één roadmap.</span>
+            </div>
           </div>
-          <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "#5b5b6e" }}>
-            Speculative case: catalog quality, guardrails and measurable outcomes.
+          <div style={{ display: "flex", marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "#bdbdbd" }}>
+            Speculatieve case: AI use-case funnel, build/buy en adoptie ingebakken vanaf dag 1.
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 18, fontSize: 24, fontWeight: 800, color: "#0000a4" }}>
-          <span>30-day plan</span>
+        <div style={{ display: "flex", gap: 18, fontSize: 24, fontWeight: 800, color: "#ffe000" }}>
+          <span>30-dagen plan</span>
           <span>·</span>
-          <span>AI guardrails</span>
+          <span>Copilot vs. maatwerk</span>
           <span>·</span>
-          <span>Outcome metrics</span>
+          <span>Governance &amp; adoptie</span>
         </div>
       </div>
     ),

@@ -18,26 +18,26 @@ const geistMono = Geist_Mono({
 
 const META: Record<Locale, { title: string; description: string; ogDescription: string }> = {
   nl: {
-    title: "Melvin bij bol",
+    title: "Melvin bij Team Rockstars",
     description:
-      "Een interactieve case study, geen cv. Zo zou ik de Product Manager AI Efficiency-rol bij bol aanpakken: een herontworpen catalogusworkflow, guardrails en meetbare uitkomsten — zonder AI-theater.",
+      "Een interactieve case study, geen cv. Zo zou ik de AI Consultant-rol bij Team Rockstars IT aanpakken: een use-case funnel die versnipperde AI-initiatieven omzet in één geprioriteerde roadmap, met scherpe build/buy-keuzes en adoptie ingebakken vanaf dag 1.",
     ogDescription:
-      "Interactieve case voor bol: workflow-herontwerp, agent-specificatie, guardrails en resultaatgerichte metrics.",
+      "Interactieve case voor Team Rockstars IT: AI use-case funnel, build/buy-beslissingen, governance en adoptie.",
   },
   en: {
-    title: "Melvin at bol",
+    title: "Melvin at Team Rockstars",
     description:
-      "An interactive case study, not a CV. How I would approach Product Manager AI Efficiency at bol: a redesigned catalog-quality workflow, guardrails, and outcome metrics — not AI theater.",
+      "An interactive case study, not a CV. How I would approach the AI Consultant role at Team Rockstars IT: a use-case funnel that turns scattered AI initiatives into one prioritised roadmap, with sharp build/buy calls and adoption baked in from day one.",
     ogDescription:
-      "Interactive bol case: workflow redesign, agent specification, guardrails, and concrete outcomes.",
+      "Interactive Team Rockstars IT case: AI use-case funnel, build/buy decisions, governance and adoption.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0000a4",
+  themeColor: "#ffe000",
 };
 
-const COOKIE_NAME = "melvin-bol-locale";
+const COOKIE_NAME = "melvin-rockstars-locale";
 
 async function readLocaleCookie(): Promise<Locale> {
   const store = await cookies();
@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(getSiteUrl()),
     title: meta.title,
     description: meta.description,
-    applicationName: "Melvin voor bol",
+    applicationName: "Melvin voor Team Rockstars IT",
     authors: [{ name: "Melvin Bruhn", url: "https://www.linkedin.com/in/melvinbruhn/" }],
     openGraph: {
       title: meta.title,

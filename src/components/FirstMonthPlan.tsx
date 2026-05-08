@@ -14,7 +14,7 @@ export function FirstMonthPlan() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bol-blue bg-bol-blue-tint px-3 py-1 rounded-full">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rs-black bg-rs-yellow-tint px-3 py-1 rounded-full">
               <Icon.Target className="w-3 h-3" />
               {t.firstMonthEyebrow}
             </span>
@@ -33,7 +33,7 @@ export function FirstMonthPlan() {
                 className="rounded-3xl bg-background border border-border p-5 md:p-6"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="w-10 h-10 rounded-full bg-bol-blue text-bol-yellow flex items-center justify-center font-extrabold">
+                  <span className="w-10 h-10 rounded-full bg-rs-black text-rs-yellow flex items-center justify-center font-extrabold">
                     {index + 1}
                   </span>
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">

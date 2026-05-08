@@ -17,27 +17,29 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0000a4",
-          borderRadius: 32,
+          background: "#ffe000",
+          borderRadius: 28,
           position: "relative",
-          color: "white",
-          fontSize: 64,
+          color: "#0a0a0a",
+          fontSize: 72,
           fontWeight: 900,
           fontFamily: "Arial, Helvetica, sans-serif",
+          letterSpacing: -3,
         }}
       >
         M
-        <div
-          style={{
-            width: 26,
-            height: 26,
-            borderRadius: 999,
-            background: "#ffc500",
-            position: "absolute",
-            right: 18,
-            bottom: 20,
-          }}
-        />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="34"
+          height="34"
+          viewBox="0 0 100 100"
+          style={{ position: "absolute", right: 12, bottom: 12 }}
+        >
+          <path
+            d="M50 6l11.2 30 31.8 1.4-25 19.6L77.4 88 50 70 22.6 88 31 57l-25-19.6 31.8-1.4z"
+            fill="#0a0a0a"
+          />
+        </svg>
       </div>
     ),
     size

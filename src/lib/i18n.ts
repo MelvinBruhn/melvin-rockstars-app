@@ -28,7 +28,7 @@ type Dict = {
   heroAvailableSubject: string;
   heroLocation: string;
 
-  // Workflow
+  // Funnel (uses former workflow* keys for minimal diff)
   workflowEyebrow: string;
   workflowTitle: string;
   workflowIntro: string;
@@ -104,11 +104,11 @@ type Dict = {
   contactEmailSubject: string;
   contactSecondary: string;
 
-  // Workflow steps — current
+  // Funnel steps — scattered (current state at the client)
   cur1: string;
   cur1Note: string;
   cur2: string;
-  cur2Note: string;
+  cur2Pain: string;
   cur3: string;
   cur3Pain: string;
   cur4: string;
@@ -116,13 +116,13 @@ type Dict = {
   cur5: string;
   cur5Pain: string;
   cur6: string;
+  cur6Pain: string;
   cur7: string;
   cur7Pain: string;
-  cur8: string;
-  cur8Pain: string;
 
-  // Workflow steps — redesigned
+  // Funnel steps — focused (my approach)
   rd1: string;
+  rd1Note: string;
   rd2: string;
   rd2Note: string;
   rd3: string;
@@ -137,8 +137,6 @@ type Dict = {
   rd7Note: string;
   rd8: string;
   rd8Note: string;
-  rd9: string;
-  rd9Note: string;
 
   // Key shifts
   shifts: { from: string; to: string }[];
@@ -159,43 +157,44 @@ export const DICT: Record<Locale, Dict> = {
     navFirstMonth: "30 dagen",
     navTrack: "Ervaring",
     navContact: "Contact",
-    navForBol: "bij bol",
+    navForBol: "bij Team Rockstars",
 
-    heroBadge: "Sollicitatie · Product Manager AI Efficiency · bol",
+    heroBadge: "Sollicitatie · AI Consultant · Team Rockstars IT",
     heroTitleLine1: "Geen CV, maar een site op maat",
-    heroTitleHighlight: "voor bol.",
+    heroTitleHighlight: "voor Team Rockstars.",
     heroTitleLine2: "",
     heroLead:
-      "Dag, bol. Ik ben Melvin.\n\nDe afgelopen achttien jaar heb ik in de media gewerkt, met de laatste jaren steeds meer de focus op project management en AI. Bij Talpa leid ik een AI-project en ben ik AI Expert voor de hele organisatie. Het afgelopen jaar bouwde ik drie eigen apps, waarvan er twee live staan.\n\nAan de hand van een zelfbedachte usecase wil ik jullie laten zien hoe ik te werk ga.",
+      "Hoi, Team Rockstars. Ik ben Melvin.\n\nIk werk al achttien jaar in de media en de laatste jaren steeds meer op het snijvlak van project management, AI en business. Bij Talpa leid ik een AI-project en ben ik AI Expert voor de hele organisatie. Het afgelopen jaar bouwde ik daarnaast drie eigen apps, waarvan er twee live staan.\n\nAan de hand van een speculatieve case voor een bank laat ik zien hoe ik als AI Consultant orde zou scheppen in een wirwar van losse AI-initiatieven.",
     heroCtaPrimary: "Bekijk de case",
     heroCtaSecondary: "Neem contact op",
     heroAvailable: "Beschikbaar voor gesprek",
-    heroAvailableSubject: "Gesprek over de PM AI Efficiency-rol",
+    heroAvailableSubject: "Gesprek over de AI Consultant-rol",
     heroLocation: "Utrecht",
 
     workflowEyebrow: "Case (speculatief)",
-    workflowTitle: "Een voorbeeldcase: betere productinformatie met AI",
+    workflowTitle:
+      "Van versnipperde AI-initiatieven naar één geprioriteerde roadmap.",
     workflowIntro:
-      "Ik ken het interne proces bij bol nog niet — dat is precies waarom ik begin met kijken en luisteren. Dit is hoe ik het onderstaande (fictieve) probleem zou aanvliegen.",
-    workflowToggleCurrent: "Hoe het nu gaat",
+      "Stel: een Nederlandse bank heeft tientallen AI-ideeën verspreid over teams. PowerPoints, pilots, Copilots, sandboxes — geen prioritering, geen governance, geen adoptie. Een verzonnen klant, want ik wil de aanpak laten zien, niet doen alsof ik jullie sector al ken.",
+    workflowToggleCurrent: "Hoe het er nu uitziet",
     workflowToggleRedesigned: "Hoe ik het zou aanpakken",
-    workflowLegendAuto: "Geautomatiseerd",
-    workflowLegendAutoAI: "Geautomatiseerd / AI",
-    workflowLegendHuman: "Mens",
+    workflowLegendAuto: "Analyse",
+    workflowLegendAutoAI: "Analyse / AI",
+    workflowLegendHuman: "Workshop",
     workflowLegendDecision: "Beslismoment",
-    workflowLegendExternal: "Partner",
+    workflowLegendExternal: "Stakeholder",
     workflowLegendPain: "Pijnpunt",
     workflowSelectedStep: "Geselecteerde stap",
     workflowOutcomesTitle: "Wanneer is dit echt beter?",
     workflowKeyShifts: "De belangrijkste verschuivingen",
-    workflowStaysHuman: "Wat bij mensen blijft",
+    workflowStaysHuman: "Wat menselijk blijft",
     workflowStaysHumanBody:
-      "Twijfelgevallen, specifieke partners en producten met hoge impact. Daar wil je een specifiek oordeel, niet alleen snelheid.",
+      "Strategische keuzes, ethiek en de gesprekken waarin business, IT en risk elkaar moeten verstaan. AI versnelt analyse en bouw — niet de cultuur waarin het gebruikt wordt.",
 
     trackEyebrow: "Ervaring",
-    trackTitle: "Wat ik nu doe en wat me hier heeft gebracht.",
+    trackTitle: "Wat ik nu doe — en wat me hier brengt.",
     trackIntro:
-      "Achttien jaar media betekent: veel volume, veel belangen. Ik ben gewend om te achterhalen wat echt belangrijk is, mensen mee te krijgen en dingen af te maken. Dat doe ik nu bij Talpa in een AI-context — en in mijn eigen apps na werktijd.",
+      "Achttien jaar media betekent: veel volume, veel belangen, veel beslissen. Ik ben gewend om te achterhalen wat écht belangrijk is, mensen mee te krijgen en dingen af te maken. Dat doe ik nu bij Talpa in een AI-context — en in mijn eigen apps na werktijd.",
     trackAppStore: "App Store",
     trackPlayStore: "Play Store",
     trackWebsite: "Website",
@@ -206,29 +205,29 @@ export const DICT: Record<Locale, Dict> = {
     trackNowEyebrow: "Nu",
     trackNowTitle: "Nu bij Talpa Network",
     trackNowSubtitle:
-      "Product, AI en operatie komen hier dagelijks samen.",
+      "Product, AI en advies komen hier dagelijks samen.",
     trackNowRoles: [
       {
         title: "Product Manager — NICAM-classificatie",
         period: "2025 – lopend",
-        body: "Ik overzie het proces rond een AI-tool die Kijkwijzer-classificaties voor het Talpa-aanbod automatiseert. Met externe partijen, data science, legal en programmacollega's werk ik aan iets dat daadwerkelijk in productie moet, niet alleen goed klinkt in een demo.",
+        body: "Ik ben verantwoordelijk voor een AI-tool die Kijkwijzer-classificaties voor het Talpa-aanbod automatiseert. Ik weeg af waar Copilot of Azure OpenAI volstaat en waar maatwerk + evals nodig zijn, hou legal en compliance vroeg aangehaakt, en stuur op adoptie bij de collega's die er straks dagelijks mee werken.",
       },
       {
         title: "AI Expert",
         period: "okt 2025 – nu",
-        body: "Ik help collega's bepalen waar AI echt helpt, waar het tekortschiet en waar we naartoe gaan. AI is 'here to stay' en de uitdaging is niet alleen technisch maar vooral de bereidheid tot adoptie.",
+        body: "Aanspreekpunt voor AI-vragen vanuit alle disciplines: van marketing tot legal. Ik help focus aanbrengen, ontmasker hypes en wijs op wat realistisch is in 6, 12 en 24 maanden. Geen powerpoint-AI.",
       },
       {
         title: "Senior Filmprogrammer / Buyer",
-        period: "dec 2021 – nu (~4 jaar)",
-        body: "Ik programmeer ongeveer 1.300 films per jaar en sluit deals met distributeurs. Veel afwegingen, beslissingen met meetbaar resultaat.",
+        period: "dec 2021 – nu (~4 jr)",
+        body: "1.300 films per jaar programmeren en deals sluiten met distributeurs. Veel afwegingen, beslissingen met meetbaar resultaat — en stakeholders die je elke dag moet meekrijgen.",
       },
     ],
 
     trackBuiltEyebrow: "Zelf gebouwd",
     trackBuiltTitle: "Drie eigen apps en tools.",
     trackBuiltSubtitle:
-      "Drie apps het afgelopen jaar — naast een fulltime baan.",
+      "Drie apps het afgelopen jaar — naast een fulltime baan. Bewijs dat ik ook zelf de mouwen opstroop als de PoC dat vraagt.",
 
     trackEarlierEyebrow: "Daarvoor",
     trackEarlierTitle: "De ervaring die ik meeneem.",
@@ -257,109 +256,118 @@ export const DICT: Record<Locale, Dict> = {
 
     tapEarlyTagline: "AI-coach voor BJJ-beoefenaars",
     tapEarlyOneLine:
-      "Een persoonlijke trainingscoach voor Brazilian Jiu-Jitsu, met advies dat rekening houdt met je trainingshistorie, weekfocus en wedstrijden.",
+      "Een persoonlijke trainingscoach voor Brazilian Jiu-Jitsu. RAG over je eigen sessies, een LLM aan de voorkant en geheugen dat rekening houdt met je trainingshistorie, weekfocus en wedstrijden.",
 
     slentrTagline: "Thematische stadswandelingen, voor jou samengesteld",
     slentrOneLine:
-      "Een wandelapp die persoonlijke routes maakt rond thema's zoals groen, eten, architectuur of kindvriendelijke plekken.",
+      "Wandelapp die persoonlijke routes genereert rond thema's als groen, eten of architectuur. Toont waar AI helpt (route-generatie) en waar het niet hoort (kaart-data en navigatie blijven deterministisch).",
 
     dealPingTagline: "Prijstracker voor webshops",
     dealPingOneLine:
-      "Een prijstracker voor producten bij webshops zoals bol.com, Coolblue, Amazon.nl en MediaMarkt, met een e-mail of WhatsApp-bericht zodra de prijs daalt.",
+      "Prijstracker voor producten bij bol.com, Coolblue, Amazon.nl en MediaMarkt, met een e-mail- of WhatsApp-bericht zodra de prijs daalt.",
     dealPingOfflineReason:
-      "Stopgezet omdat scrapen op schaal juridisch en technisch te veel hobbels gaf — maar het werkte.",
+      "Stopgezet omdat scrapen op schaal juridisch en technisch te veel hobbels gaf — een nuttige les in 'kun je het wel verantwoord laten draaien'.",
 
     contactEyebrow: "Volgende stap",
-    contactTitle: "Wil je weten of ik bij bol pas? Dat ontdekken we het best in een gesprek van 30 minuten.",
+    contactTitle:
+      "Wil je weten of ik bij Team Rockstars pas? Dat ontdekken we het best in een gesprek van 30 minuten.",
     contactBody:
       "Deze site laat zien hoe ik denk. In gesprek merk je sneller hoe ik samenwerk.",
     contactCta: "Stuur me een e-mail",
-    contactEmailSubject: "Sollicitatie PM AI Efficiency",
+    contactEmailSubject: "Sollicitatie AI Consultant — Team Rockstars IT",
     contactSecondary: "Of bel me op 06-48073048",
 
-    cur1: "Partner dient product in",
-    cur1Note: "Vrije tekst, wisselende beelden en veel categorie-regels.",
-    cur2: "Eerste automatische check",
-    cur2Note: "Een deel valt af. De rest gaat door.",
-    cur3: "Productvermelding gaat de wachtrij in",
-    cur3Pain: "Makkelijke en moeilijke gevallen lopen door elkaar.",
-    cur4: "Beoordelaar bekijkt het product",
-    cur4Pain: "Een deel van de regels zit alleen in hoofden, dus beoordelingen verschillen soms.",
-    cur5: "Goedkeuren, afkeuren of wijzigen",
-    cur5Pain: "Afwijzingen helpen partners niet altijd verder.",
-    cur6: "Partner krijgt bericht",
-    cur7: "Partner past aan",
-    cur7Pain: "Veel heen en weer.",
-    cur8: "Handmatige steekproef later",
-    cur8Pain: "Problemen na livegang komen laat boven water.",
+    // Scattered — current state at the client
+    cur1: "Strategie op een dia",
+    cur1Note: "Ambitie zit in de board-deck, richting voor de teams ontbreekt.",
+    cur2: "Teams starten zelf",
+    cur2Pain: "Iedereen begint iets, niemand stopt of stuurt.",
+    cur3: "Tools en Copilots ad hoc",
+    cur3Pain: "Versnipperde licenties, geen architectuur- of dataschap-keuze.",
+    cur4: "Pilots blijven hangen",
+    cur4Pain: "De demo werkt — maar niemand zet de stap naar productie.",
+    cur5: "Geen prioritering",
+    cur5Pain: "Wat eerst? Welke business case telt eigenlijk?",
+    cur6: "Compliance achteraf",
+    cur6Pain: "Pas bij go-live komen legal, security en risk in beeld.",
+    cur7: "Adoptie onduidelijk",
+    cur7Pain: "Niemand weet wie wat gebruikt — of waarom collega's afhaken.",
 
-    rd1: "Partner dient product in",
-    rd2: "Vast formulier per categorie",
-    rd2Note: "Maak input eenduidig voordat je automatiseert.",
-    rd3: "Triage: goed, fout of mens nodig",
-    rd3Note: "Bij lage zekerheid kijkt altijd een mens mee.",
-    rd4: "Controle met onderbouwing",
-    rd4Note: "Bij elke beslissing zie je waarom — ook achteraf.",
-    rd5: "Optionele tekstsuggesties",
-    rd5Note: "Alleen suggesties — de partner houdt de regie.",
-    rd6: "Mens kijkt naar twijfelgevallen",
-    rd6Note: "Met context van AI, niet vanaf nul.",
-    rd7: "Concrete afwijzing + één klik opnieuw",
-    rd7Note: "Minder heen en weer.",
-    rd8: "Live catalogus wordt actief gemonitord",
-    rd8Note: "Problemen eerder zien.",
-    rd9: "Correcties verbeteren de volgende versie",
-    rd9Note: "Leren van menselijk oordeel.",
+    // Focused — my approach
+    rd1: "Luisteren bij de business",
+    rd1Note:
+      "Eerst meelopen bij data, IT en business owners. Pas opschrijven als ik snap waar de pijn écht zit.",
+    rd2: "Use-case inventaris",
+    rd2Note:
+      "Alle losse ideeën in één formaat: probleem, eigenaar, waarde, data, risico. Onvergelijkbare initiatieven worden vergelijkbaar.",
+    rd3: "Workshop met scoring",
+    rd3Note:
+      "Waarde × haalbaarheid × risico, samen met de mensen die er straks mee moeten leven. Geen AI-jury — wel een eerlijk gesprek.",
+    rd4: "Shortlist 10–12",
+    rd4Note:
+      "Per case een expliciete business owner. Geen owner? Dan schrap ik 'm — ook als-ie technisch sexy is.",
+    rd5: "Copilot / kopen / maatwerk",
+    rd5Note:
+      "Per use-case een bewuste keuze. Niet automatisch maatwerk, niet automatisch Copilot — maar een keuze die je kunt verdedigen bij CFO en compliance.",
+    rd6: "PoC met guardrails",
+    rd6Note:
+      "Python + LangChain als het past. Evals, kosten en security staan op gelijke hoogte met functionaliteit; geen demo zonder nulmeting.",
+    rd7: "Roadmap + governance",
+    rd7Note:
+      "Wat doen we wel, wat doen we niet, en wie zegt daar straks 'ja' tegen. Inclusief simpele review-cadans.",
+    rd8: "Adoptie vanaf dag 1",
+    rd8Note:
+      "Eindgebruikers zitten al in de scoping en de PoC. Training en change zijn geen sausje achteraf.",
 
     shifts: [
-      { from: "Vrije invoer", to: "Vaste velden" },
-      { from: "Eén wachtrij", to: "Slimme triage" },
-      { from: "Alles handmatig lezen", to: "Alleen twijfelgevallen" },
-      { from: "Standaard afwijzing", to: "Uitlegbare beslissing" },
+      { from: "Versnipperde initiatieven", to: "Eén funnel" },
+      { from: "Tools eerst", to: "Use-case eerst" },
+      { from: "Demo's stapelen", to: "Copilot vs. maatwerk scherp" },
+      { from: "Adoptie als sausje", to: "Adoptie ingebakken" },
     ],
 
     realMetrics: [
       {
-        name: "Sneller live",
+        name: "Van pilots naar productie",
         target:
-          "Partners wachten nu soms dagen op een beslissing. Minder wachttijd betekent meer vertrouwen.",
+          "Een PoC die niemand opvolgt is verspilling. Eén doorlopende keten van use-case tot productie, met expliciete go/no-go's.",
       },
       {
-        name: "Minder rondes",
+        name: "Copilot vs. maatwerk verdedigbaar",
         target:
-          "Een afwijzing zonder uitleg leidt tot gokken. Gerichte feedback maakt de tweede inzending direct bruikbaar.",
+          "Per use-case wéten we waarom het Copilot, een SaaS-tool of maatwerk wordt — en kunnen we het uitleggen aan compliance, CFO en het bouwteam.",
       },
       {
-        name: "Mensen houden grip",
+        name: "Adoptie vanaf dag 1",
         target:
-          "AI maakt de makkelijke beslissingen. De lastige blijven bij mensen die de context kennen.",
+          "Geen training-na-launch. Eindgebruikers zitten al in scoping en PoC, anders gaat het niet live. Anders bouw je iets goeds dat niemand gebruikt.",
       },
     ],
 
     firstMonthEyebrow: "Eerste 30 dagen",
-    firstMonthTitle: "Eerst begrijpen. Dan pas bouwen.",
+    firstMonthTitle: "Eerst luisteren. Dan pas adviseren.",
     firstMonthIntro:
-      "Ik zou niet beginnen met bouwen. Ik zou beginnen met begrijpen — waar verlies je tijd, kwaliteit en vertrouwen?",
+      "Als consultant ben je ingehuurd, geen redder. Mijn eerste 30 dagen gaan over context oppikken, vertrouwen winnen en bewijzen dat ik snap waar de pijn écht zit — voordat ik iets adviseer.",
     firstMonthWeeks: [
       {
         label: "Week 1",
-        title: "Meelopen",
-        body: "Zien hoe het werk echt verloopt — inclusief de uitzonderingen, wachtmomenten en kleine omwegen die nergens staan.",
+        title: "Inwerken bij Team Rockstars",
+        body: "De Rockademy en het AI Innovation Lab in. Aanpak, tools en netwerk leren kennen. Sparren met andere consultants over wat wél en niet werkt bij klanten.",
       },
       {
         label: "Week 2",
-        title: "Patronen vinden",
-        body: "Afwijzingen, bezwaren en extra rondes per categorie ordenen. Waar zit de meeste tijd in?",
+        title: "Bij de klant meelopen",
+        body: "Sessies met business owners, IT, data en compliance. Vooral luisteren: welke ideeën leven, waar zit weerstand, wat is in een eerdere poging stuk gelopen?",
       },
       {
         label: "Week 3",
-        title: "Voorbeelden vastleggen",
-        body: "Met de mensen die het werk doen bepalen wat goed, fout en twijfel is.",
+        title: "Use-case discovery",
+        body: "Bestaande pilots en wensen in één formaat. Eerste scoring met de business: wat is waardevol, wat is haalbaar, wat is verstandig om te willen.",
       },
       {
         label: "Week 4",
-        title: "Kleine pilot kiezen",
-        body: "Een afgebakende flow met duidelijke grenzen, menselijke controle en een nulmeting.",
+        title: "PoC + governance scoping",
+        body: "Eén shortlist, één PoC-voorstel inclusief Copilot/kopen/maatwerk-keuze, en de eerste lijnen voor governance en adoptie. Aftekenen door business, IT én compliance.",
       },
     ],
   },
@@ -369,43 +377,44 @@ export const DICT: Record<Locale, Dict> = {
     navFirstMonth: "30 days",
     navTrack: "Track record",
     navContact: "Contact",
-    navForBol: "at bol",
+    navForBol: "at Team Rockstars",
 
-    heroBadge: "Application · Product Manager AI Efficiency · bol",
+    heroBadge: "Application · AI Consultant · Team Rockstars IT",
     heroTitleLine1: "Not a CV — a site made",
-    heroTitleHighlight: "for bol.",
+    heroTitleHighlight: "for Team Rockstars.",
     heroTitleLine2: "",
     heroLead:
-      "Hi, bol. I'm Melvin.\n\nOver the past eighteen years I've worked in media, with the focus shifting more and more towards project management and AI in recent years. At Talpa I lead an AI project and I'm AI Expert for the whole organisation. Over the past year I built three apps of my own; two are live today.\n\nUsing an example case I came up with myself, I want to show you how I work.",
+      "Hi, Team Rockstars. I'm Melvin.\n\nOver the past eighteen years I've worked in media, with the focus shifting more and more towards project management, AI and business. At Talpa I lead an AI project and I'm AI Expert for the whole organisation. Over the past year I built three apps of my own; two are live today.\n\nUsing a speculative case for a bank, I want to show how I would, as an AI Consultant, bring order to a tangle of scattered AI initiatives.",
     heroCtaPrimary: "See the case",
     heroCtaSecondary: "Get in touch",
     heroAvailable: "Available for interview",
-    heroAvailableSubject: "Chat about the PM AI Efficiency role",
+    heroAvailableSubject: "Chat about the AI Consultant role",
     heroLocation: "Utrecht",
 
     workflowEyebrow: "Case (speculative)",
-    workflowTitle: "A sample case: better product information with AI",
+    workflowTitle:
+      "From scattered AI initiatives to one prioritised roadmap.",
     workflowIntro:
-      "I don't know bol's internal process yet — which is exactly why I'd start by watching and listening. Here's how I'd approach the (fictional) problem below.",
-    workflowToggleCurrent: "How it works today",
+      "Imagine: a Dutch bank with dozens of AI ideas spread across teams. PowerPoints, pilots, Copilots, sandboxes — no prioritisation, no governance, no adoption. A made-up client; the point is to show the approach, not pretend I already know your sector.",
+    workflowToggleCurrent: "How it looks today",
     workflowToggleRedesigned: "How I would approach it",
-    workflowLegendAuto: "Automated",
-    workflowLegendAutoAI: "Automated / AI",
-    workflowLegendHuman: "Human",
+    workflowLegendAuto: "Analysis",
+    workflowLegendAutoAI: "Analysis / AI",
+    workflowLegendHuman: "Workshop",
     workflowLegendDecision: "Decision",
-    workflowLegendExternal: "Partner",
+    workflowLegendExternal: "Stakeholder",
     workflowLegendPain: "Pain point",
     workflowSelectedStep: "Selected step",
     workflowOutcomesTitle: "When is this actually better?",
     workflowKeyShifts: "The key shifts",
     workflowStaysHuman: "What stays human",
     workflowStaysHumanBody:
-      "Ambiguous cases, specific partners and high-impact products. That's where you want a specific judgement, not just speed.",
+      "Strategic choices, ethics, and the conversations where business, IT and risk need to understand each other. AI accelerates analysis and building — not the culture using it.",
 
     trackEyebrow: "Track record",
     trackTitle: "What I do today — and what got me here.",
     trackIntro:
-      "Eighteen years in media means: lots of volume, lots of stakeholders. I'm used to figuring out what really matters, getting people on board, and finishing things. That's what I do today at Talpa in an AI context — and in my own apps after hours.",
+      "Eighteen years in media means: lots of volume, lots of stakeholders, lots of decisions. I'm used to figuring out what really matters, getting people on board, and finishing things. That's what I do today at Talpa in an AI context — and in my own apps after hours.",
     trackAppStore: "App Store",
     trackPlayStore: "Play Store",
     trackWebsite: "Website",
@@ -416,29 +425,29 @@ export const DICT: Record<Locale, Dict> = {
     trackNowEyebrow: "Now",
     trackNowTitle: "Now at Talpa Network",
     trackNowSubtitle:
-      "Where product, AI and operations come together daily.",
+      "Where product, AI and advisory work meet daily.",
     trackNowRoles: [
       {
         title: "Product Manager — NICAM classification",
         period: "2025 – ongoing",
-        body: "I oversee the process around an AI tool that automates Kijkwijzer classifications across the Talpa catalogue. Working with external partners, data science, legal and programming colleagues, the goal is something that actually has to run in production — not just sound good in a demo.",
+        body: "I'm responsible for an AI tool that automates Kijkwijzer classifications across the Talpa catalogue. I weigh where Copilot or Azure OpenAI is enough and where custom + evals are needed, keep legal and compliance close from the start, and steer adoption with the schedulers who'll use it daily.",
       },
       {
         title: "AI Expert",
         period: "Oct 2025 – present",
-        body: "I help colleagues figure out where AI really helps, where it falls short, and where we're heading. AI is here to stay — the challenge isn't just technical, it's mostly people's willingness to adopt it.",
+        body: "Go-to person for AI questions across all disciplines, from marketing to legal. I help bring focus, debunk hype, and point out what's realistic in 6, 12 and 24 months. No PowerPoint-AI.",
       },
       {
         title: "Senior Filmprogrammer / Buyer",
         period: "Dec 2021 – present (~4 yrs)",
-        body: "I schedule around 1,300 films per year and close deals with distributors. Many trade-offs, decisions with measurable results.",
+        body: "I schedule around 1,300 films per year and close deals with distributors. Many trade-offs, decisions with measurable results — and stakeholders you have to bring along every day.",
       },
     ],
 
     trackBuiltEyebrow: "Built solo",
     trackBuiltTitle: "Three apps and tools of my own.",
     trackBuiltSubtitle:
-      "Three apps over the past year — alongside a full-time job.",
+      "Three apps over the past year — alongside a full-time job. Proof I roll up my sleeves myself when the PoC asks for it.",
 
     trackEarlierEyebrow: "Before that",
     trackEarlierTitle: "The experience I bring.",
@@ -467,109 +476,116 @@ export const DICT: Record<Locale, Dict> = {
 
     tapEarlyTagline: "AI coaching app for BJJ athletes",
     tapEarlyOneLine:
-      "A personal training coach for Brazilian Jiu-Jitsu, with advice that takes training history, weekly focus and competitions into account.",
+      "A personal training coach for Brazilian Jiu-Jitsu. RAG over your own sessions, an LLM at the front and memory that takes training history, weekly focus and competitions into account.",
 
     slentrTagline: "Thematic city walks, made for you",
     slentrOneLine:
-      "A walking app that creates personal city routes around themes like nature, food, architecture or child-friendly places.",
+      "A walking app that generates personal city routes around themes like nature, food or architecture. Shows where AI helps (route generation) and where it doesn't belong (map data and navigation stay deterministic).",
 
     dealPingTagline: "Price tracker for webshops",
     dealPingOneLine:
       "A price tracker for products at shops like bol.com, Coolblue, Amazon.nl and MediaMarkt, with an email or WhatsApp alert when the price drops.",
     dealPingOfflineReason:
-      "Shut down because scraping at scale ran into too many legal and technical hurdles — but it worked.",
+      "Shut down because scraping at scale ran into too many legal and technical hurdles — a useful lesson in 'can you actually run this responsibly?'.",
 
     contactEyebrow: "Next step",
-    contactTitle: "Want to know if I'd fit at bol? The best way to find out is a 30-minute conversation.",
+    contactTitle:
+      "Want to know if I'd fit at Team Rockstars? The best way to find out is a 30-minute conversation.",
     contactBody:
       "This site shows how I think. A conversation shows how I work with people.",
     contactCta: "Email me",
-    contactEmailSubject: "Application PM AI Efficiency",
+    contactEmailSubject: "Application AI Consultant — Team Rockstars IT",
     contactSecondary: "Or call me on +31 6 4807 3048",
 
-    cur1: "Partner submits product",
-    cur1Note: "Free text, mixed images and many category rules.",
-    cur2: "Basic automatic checks",
-    cur2Note: "Some bad submissions are caught. The rest moves on.",
-    cur3: "Listing enters the queue",
-    cur3Pain: "Easy and hard cases are mixed together.",
-    cur4: "Reviewer assesses the listing",
-    cur4Pain: "Some rules live in people's heads; judgement can vary.",
-    cur5: "Approve, reject or change",
-    cur5Pain: "Rejections do not always help partners move forward.",
-    cur6: "Partner is notified",
-    cur7: "Partner edits",
-    cur7Pain: "Lots of back and forth.",
-    cur8: "Manual sample later",
-    cur8Pain: "Post-launch issues surface late.",
+    cur1: "Strategy on a slide",
+    cur1Note: "Ambition lives in the board deck, but teams lack direction.",
+    cur2: "Teams start their own",
+    cur2Pain: "Everyone begins something, no one stops or steers.",
+    cur3: "Tools and Copilots ad hoc",
+    cur3Pain: "Scattered licences, no architecture or data-stewardship choice.",
+    cur4: "Pilots get stuck",
+    cur4Pain: "The demo works — but no one takes the step to production.",
+    cur5: "No prioritisation",
+    cur5Pain: "What goes first? Which business case actually counts?",
+    cur6: "Compliance after the fact",
+    cur6Pain: "Legal, security and risk only show up at go-live.",
+    cur7: "Adoption unclear",
+    cur7Pain: "No one knows who uses what — or why colleagues drop off.",
 
-    rd1: "Partner submits product",
-    rd2: "Fixed form per category",
-    rd2Note: "Make input consistent before automating.",
-    rd3: "Triage: good, bad or human needed",
-    rd3Note: "Low confidence always goes to a human.",
-    rd4: "Reasoned check",
-    rd4Note: "Every decision shows why — even after the fact.",
-    rd5: "Optional text suggestions",
-    rd5Note: "Suggestions only — the partner stays in control.",
-    rd6: "Human reviews ambiguous cases",
-    rd6Note: "With context from AI, not from scratch.",
-    rd7: "Concrete rejection + one-click resubmit",
-    rd7Note: "Less back and forth.",
-    rd8: "Live catalog stays monitored",
-    rd8Note: "Issues are spotted earlier.",
-    rd9: "Corrections improve the next version",
-    rd9Note: "Learn from human judgement.",
+    rd1: "Listen to the business",
+    rd1Note:
+      "Shadow data, IT and business owners first. Only write things down once I understand where the pain really is.",
+    rd2: "Use-case inventory",
+    rd2Note:
+      "All loose ideas in one format: problem, owner, value, data, risk. Incomparable initiatives become comparable.",
+    rd3: "Workshop with scoring",
+    rd3Note:
+      "Value × feasibility × risk, with the people who'll have to live with the result. No AI jury — an honest conversation.",
+    rd4: "Shortlist 10–12",
+    rd4Note:
+      "An explicit business owner per case. No owner? I drop it — even if it's technically sexy.",
+    rd5: "Copilot / Buy / Custom",
+    rd5Note:
+      "A deliberate choice per use-case. Not automatically custom, not automatically Copilot — but a choice you can defend to the CFO and compliance.",
+    rd6: "PoC with guardrails",
+    rd6Note:
+      "Python + LangChain when it fits. Evals, cost and security carry the same weight as features; no demo without a baseline.",
+    rd7: "Roadmap + governance",
+    rd7Note:
+      "What we'll do, what we won't, and who'll say yes to it later. Including a simple review cadence.",
+    rd8: "Adoption from day 1",
+    rd8Note:
+      "End-users sit in scoping and PoC already. Training and change are not an afterthought.",
 
     shifts: [
-      { from: "Free-form input", to: "Fixed fields" },
-      { from: "One queue", to: "Smart triage" },
-      { from: "Read everything manually", to: "Only ambiguous cases" },
-      { from: "Template rejection", to: "Actionable feedback" },
+      { from: "Scattered initiatives", to: "One funnel" },
+      { from: "Tools first", to: "Use-case first" },
+      { from: "Stacking demos", to: "Copilot vs. custom with reasons" },
+      { from: "Adoption as garnish", to: "Adoption baked in" },
     ],
 
     realMetrics: [
       {
-        name: "Faster to live",
+        name: "Pilots to production",
         target:
-          "Partners sometimes wait days for a decision. Less waiting means more trust.",
+          "A PoC nobody follows up on is waste. One continuous chain from use-case to production, with explicit go/no-go gates.",
       },
       {
-        name: "Fewer rounds",
+        name: "Copilot vs. custom defensible",
         target:
-          "A rejection without explanation forces guessing. Targeted feedback makes the second submission usable straight away.",
+          "Per use-case we know why it becomes Copilot, a SaaS tool or custom — and we can explain it to compliance, CFO and the build team.",
       },
       {
-        name: "People stay in control",
+        name: "Adoption from day 1",
         target:
-          "AI handles the easy calls. The hard ones stay with people who know the context.",
+          "No training-after-launch. End-users are already in scoping and PoC. Otherwise you build something good that nobody uses.",
       },
     ],
 
     firstMonthEyebrow: "First 30 days",
-    firstMonthTitle: "Understand first. Build second.",
+    firstMonthTitle: "Listen first. Advise second.",
     firstMonthIntro:
-      "I wouldn't start by building. I'd start by understanding — where are you losing time, quality and trust?",
+      "As a consultant you're hired, not the rescuer. My first 30 days are about picking up context, earning trust, and proving I understand where the real pain sits — before I advise anything.",
     firstMonthWeeks: [
       {
         label: "Week 1",
-        title: "Shadow the work",
-        body: "See how the process really runs: queues, exceptions and workarounds.",
+        title: "Onboarding at Team Rockstars",
+        body: "Into the Rockademy and the AI Innovation Lab. Learn the approach, tools and network. Spar with other consultants on what does and doesn't work at clients.",
       },
       {
         label: "Week 2",
-        title: "Find patterns",
-        body: "Cluster rejections, appeals and rework. Where is the real pain?",
+        title: "Shadow the client",
+        body: "Sessions with business owners, IT, data and compliance. Mostly listen: which ideas are alive, where's the resistance, what failed in an earlier attempt?",
       },
       {
         label: "Week 3",
-        title: "Collect examples",
-        body: "With the people doing the work, define good, bad and ambiguous cases.",
+        title: "Use-case discovery",
+        body: "Existing pilots and wishes in one format. First scoring with the business: what's valuable, what's feasible, what's wise to even want?",
       },
       {
         label: "Week 4",
-        title: "Pick a small pilot",
-        body: "Choose one bounded flow with clear limits, human checks and a baseline.",
+        title: "PoC + governance scoping",
+        body: "One shortlist, one PoC proposal including the Copilot/buy/custom choice, and the first lines for governance and adoption. Signed off by business, IT and compliance.",
       },
     ],
   },

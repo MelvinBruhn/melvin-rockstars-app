@@ -16,7 +16,7 @@ export function Nav() {
   }, []);
 
   const sections = [
-    { id: "workflow", label: t.navCaseStudy },
+    { id: "case", label: t.navCaseStudy },
     { id: "first-30-days", label: t.navFirstMonth },
     { id: "track-record", label: t.navTrack },
     { id: "contact", label: t.navContact },
@@ -33,9 +33,8 @@ export function Nav() {
       <nav className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Home">
           <LogoMark />
-          <span className="text-sm font-bold tracking-tight flex items-baseline gap-1">
-            Melvin
-            <span className="text-muted-foreground font-medium">{t.navForBol}</span>
+          <span className="hidden sm:inline text-sm font-medium tracking-tight text-muted-foreground">
+            {t.navForBol}
           </span>
         </a>
 
@@ -44,7 +43,7 @@ export function Nav() {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="text-sm text-muted-foreground hover:text-bol-blue transition-colors px-3 py-2 rounded-full hover:bg-bol-blue-tint"
+                className="text-sm text-muted-foreground hover:text-rs-black transition-colors px-3 py-2 rounded-full hover:bg-rs-yellow-tint"
               >
                 {s.label}
               </a>
@@ -56,7 +55,7 @@ export function Nav() {
           <LangToggle current={locale} onChange={setLocale} />
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 text-sm bg-bol-blue text-white px-4 py-2 rounded-full font-semibold hover:bg-bol-blue-soft transition-colors"
+            className="hidden sm:inline-flex items-center gap-2 text-sm bg-rs-black text-white px-4 py-2 rounded-full font-semibold hover:bg-rs-black-soft transition-colors"
           >
             {t.navContact}
           </a>
@@ -69,24 +68,28 @@ export function Nav() {
 function LogoMark() {
   return (
     <svg
-      viewBox="0 0 78 40"
-      width="78"
+      viewBox="0 0 102 40"
+      width="102"
       height="40"
       aria-hidden
     >
-      <rect x="1" y="1" width="76" height="38" rx="19" fill="white" />
+      <rect x="1" y="1" width="100" height="38" rx="9" fill="var(--rs-yellow)" />
       <text
-        x="9"
+        x="10"
         y="29"
-        fill="var(--bol-blue)"
+        fill="var(--rs-black)"
         fontFamily="var(--font-geist-sans), system-ui, sans-serif"
         fontWeight="900"
-        fontSize="31"
-        letterSpacing="-1.7"
+        fontSize="22"
+        letterSpacing="-0.6"
       >
-        bol
+        Melvin
       </text>
-      <circle cx="65" cy="25" r="6" fill="var(--bol-yellow)" />
+      {/* Five-point star — small black mark in the corner */}
+      <path
+        d="M91 13l1.7 4.5 4.8.2-3.8 3 1.4 4.6-4.1-2.6-4.1 2.6 1.4-4.6-3.8-3 4.8-.2z"
+        fill="var(--rs-black)"
+      />
     </svg>
   );
 }
@@ -106,7 +109,7 @@ function LangToggle({
     >
       <span
         aria-hidden
-        className={`absolute top-0.5 bottom-0.5 w-9 rounded-full bg-bol-blue ${
+        className={`absolute top-0.5 bottom-0.5 w-9 rounded-full bg-rs-black ${
           current === "nl" ? "translate-x-0" : "translate-x-9"
         }`}
       />

@@ -21,7 +21,7 @@ const PROJECTS: Project[] = [
     name: "Tap Early",
     taglineKey: "tapEarlyTagline",
     oneLineKey: "tapEarlyOneLine",
-    tech: ["React Native", "Supabase", "Claude", "AI memory"],
+    tech: ["React Native", "Supabase", "Claude", "RAG", "AI memory"],
     accent: "blue",
     badge: "AI",
     logo: "/tap-early.png",
@@ -68,7 +68,7 @@ export function TrackRecord() {
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bol-blue bg-bol-blue-tint px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rs-black bg-rs-yellow-tint px-3 py-1 rounded-full">
             <Icon.Heart className="w-3 h-3" />
             {t.trackEyebrow}
           </span>
@@ -132,7 +132,7 @@ export function TrackRecord() {
             href="https://www.linkedin.com/in/melvinbruhn/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-bol-blue text-white px-6 py-3 rounded-full font-bold hover:bg-bol-blue-soft transition-colors"
+            className="inline-flex items-center gap-2 bg-rs-black text-white px-6 py-3 rounded-full font-bold hover:bg-rs-black-soft transition-colors"
           >
             <Icon.Linkedin className="w-4 h-4" />
             {t.trackLinkedinCta}
@@ -161,12 +161,12 @@ function LayerHeading({
 }) {
   const dot =
     tone === "blue"
-      ? "bg-bol-blue"
+      ? "bg-rs-black"
       : tone === "yellow"
-      ? "bg-bol-yellow"
+      ? "bg-rs-yellow"
       : "bg-muted-foreground/40";
   const eyebrowColor =
-    tone === "muted" ? "text-muted-foreground" : "text-bol-blue";
+    tone === "muted" ? "text-muted-foreground" : "text-rs-black";
 
   return (
     <div className="max-w-3xl">
@@ -195,11 +195,11 @@ function NowRoleCard({
   role: { title: string; period: string; body: string };
   accent: "blue" | "yellow";
 }) {
-  const accentBg = accent === "blue" ? "bg-bol-blue" : "bg-bol-yellow";
-  const tintBg = accent === "blue" ? "bg-bol-blue-tint" : "bg-bol-yellow-tint";
+  const accentBg = accent === "blue" ? "bg-rs-black" : "bg-rs-yellow";
+  const tintBg = accent === "blue" ? "bg-rs-yellow-tint" : "bg-rs-yellow-tint";
 
   return (
-    <article className="rounded-3xl border border-border bg-background overflow-hidden hover:border-bol-blue/30 transition-colors">
+    <article className="rounded-3xl border border-border bg-background overflow-hidden hover:border-rs-black/30 transition-colors">
       <div className={`${tintBg} p-6 md:p-7 relative overflow-hidden`}>
         <div
           aria-hidden
@@ -244,16 +244,16 @@ function ProjectCard({ project }: { project: Project }) {
 
   const accentMap = {
     blue: {
-      bg: "bg-bol-blue",
-      text: "text-bol-yellow",
-      tintBg: "bg-bol-blue-tint",
-      ring: "ring-bol-blue/20",
+      bg: "bg-rs-black",
+      text: "text-rs-yellow",
+      tintBg: "bg-rs-yellow-tint",
+      ring: "ring-rs-black/20",
     },
     yellow: {
-      bg: "bg-bol-yellow",
-      text: "text-bol-blue",
-      tintBg: "bg-bol-yellow-tint",
-      ring: "ring-bol-yellow/40",
+      bg: "bg-rs-yellow",
+      text: "text-rs-black",
+      tintBg: "bg-rs-yellow-tint",
+      ring: "ring-rs-yellow/40",
     },
     green: {
       bg: "bg-emerald-500",
@@ -265,7 +265,7 @@ function ProjectCard({ project }: { project: Project }) {
   const c = accentMap[project.accent];
 
   return (
-    <article className="group relative rounded-3xl border border-border bg-background overflow-hidden hover:border-bol-blue/30 transition-all hover:shadow-[0_20px_50px_-25px_rgba(0,0,164,0.25)]">
+    <article className="group relative rounded-3xl border border-border bg-background overflow-hidden hover:border-rs-black/30 transition-all hover:shadow-[0_20px_50px_-25px_rgba(0,0,164,0.25)]">
       {/* Header — colored block with real app icon */}
       <div className={`relative ${c.tintBg} p-6 md:p-7 overflow-hidden`}>
         <div
@@ -327,7 +327,7 @@ function ProjectCard({ project }: { project: Project }) {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs font-bold rounded-full bg-background text-bol-blue border border-border px-3 py-1.5 hover:border-bol-blue transition-colors"
+                className="text-xs font-bold rounded-full bg-background text-rs-black border border-border px-3 py-1.5 hover:border-rs-black transition-colors"
               >
                 {tx(link.labelKey)}
               </a>
@@ -369,13 +369,13 @@ function EarlierRoleItem({
       {/* Timeline dot */}
       <span
         aria-hidden
-        className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-bol-yellow ring-4 ring-background border border-border"
+        className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-rs-yellow ring-4 ring-background border border-border"
       />
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h4 className="text-base md:text-lg font-bold text-foreground">
           {role.title}
         </h4>
-        <span className="text-sm font-bold text-bol-blue">{role.org}</span>
+        <span className="text-sm font-bold text-rs-black">{role.org}</span>
         <span className="text-xs text-muted-foreground">{role.period}</span>
       </div>
       <p className="mt-1.5 text-sm md:text-base text-foreground/80 leading-relaxed max-w-3xl">

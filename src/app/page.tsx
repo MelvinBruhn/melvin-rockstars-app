@@ -1,6 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { WorkflowCaseStudy } from "@/components/WorkflowCaseStudy";
+import { UseCaseFunnel } from "@/components/UseCaseFunnel";
 import { FirstMonthPlan } from "@/components/FirstMonthPlan";
 import { TrackRecord } from "@/components/TrackRecord";
 import { Contact } from "@/components/Contact";
@@ -10,7 +10,7 @@ export default function Home() {
     <main className="flex-1">
       <Nav />
       <Hero />
-      <WorkflowCaseStudy />
+      <UseCaseFunnel />
       <FirstMonthPlan />
       <TrackRecord />
       <Contact />

@@ -1,21 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* bol brand — true blue + true yellow, with crisp neutral surfaces */
+  /* Team Rockstars — punchy yellow on black, with crisp neutral surfaces */
   --background: #ffffff;
-  --surface: #f6f6fa;
-  --foreground: #0a0a14;
-  --muted: #f0f0f6;
-  --muted-foreground: #5b5b6e;
-  --border: #e5e5ec;
-  --bol-blue: #0000a4;
-  --bol-blue-soft: #1a1ab8;
-  --bol-blue-tint: #ebebff;
-  --bol-yellow: #ffc500;
-  --bol-yellow-soft: #ffd84a;
-  --bol-yellow-tint: #fff7d6;
-  --bol-coral: #ff5c5c;
-  --bol-mint: #00b894;
+  --surface: #f6f6f4;
+  --foreground: #0a0a0a;
+  --muted: #f0f0ee;
+  --muted-foreground: #5b5b58;
+  --border: #e6e6e2;
+  --rs-black: #0a0a0a;
+  --rs-black-soft: #1f1f1f;
+  --rs-yellow: #ffe000;
+  --rs-yellow-soft: #ffeb47;
+  --rs-yellow-tint: #fff8cc;
+  --rs-coral: #ff5c5c;
+  --rs-mint: #00b894;
   --success: #00b894;
   --warning: #f7a800;
   --danger: #ff5c5c;
@@ -28,26 +27,25 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-bol-blue: var(--bol-blue);
-  --color-bol-blue-soft: var(--bol-blue-soft);
-  --color-bol-blue-tint: var(--bol-blue-tint);
-  --color-bol-yellow: var(--bol-yellow);
-  --color-bol-yellow-soft: var(--bol-yellow-soft);
-  --color-bol-yellow-tint: var(--bol-yellow-tint);
-  --color-bol-coral: var(--bol-coral);
-  --color-bol-mint: var(--bol-mint);
+  --color-rs-black: var(--rs-black);
+  --color-rs-black-soft: var(--rs-black-soft);
+  --color-rs-yellow: var(--rs-yellow);
+  --color-rs-yellow-soft: var(--rs-yellow-soft);
+  --color-rs-yellow-tint: var(--rs-yellow-tint);
+  --color-rs-coral: var(--rs-coral);
+  --color-rs-mint: var(--rs-mint);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* bol's rounded form language: generous radii */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 2rem;
-  --radius-2xl: 2.5rem;
+  /* Generous radii — bold, but with sharper edges to fit the rock-edge palette */
+  --radius-sm: 0.4rem;
+  --radius-md: 0.65rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
   --radius-full: 9999px;
 }
 
@@ -64,24 +62,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Rounder selection */
 ::selection {
-  background: var(--bol-yellow);
-  color: var(--bol-blue);
+  background: var(--rs-yellow);
+  color: var(--rs-black);
 }
 
 *:focus-visible {
-  outline: 2px solid var(--bol-blue);
+  outline: 2px solid var(--rs-black);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-/* bol-style "circle pattern" background */
+/* Stage glow background — warm yellow gradients */
 .bg-circles {
   background-color: var(--surface);
   background-image:
-    radial-gradient(circle at 20% 30%, var(--bol-yellow-tint) 0, transparent 35%),
-    radial-gradient(circle at 80% 70%, var(--bol-blue-tint) 0, transparent 35%);
+    radial-gradient(circle at 20% 30%, var(--rs-yellow-tint) 0, transparent 35%),
+    radial-gradient(circle at 80% 70%, var(--rs-yellow-tint) 0, transparent 40%);
 }
 
 .bg-dot-grid {
@@ -102,10 +99,9 @@ body {
   background: var(--muted-foreground);
 }
 
-/* Text balance for headlines */
 .balance { text-wrap: balance; }
 
-/* Reusable circle node — used by workflow diagram */
+/* Reusable circle node — used by funnel diagram */
 .node-circle {
   display: inline-flex;
   align-items: center;
